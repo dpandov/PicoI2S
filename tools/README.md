@@ -222,7 +222,7 @@ python tools/monitor.py --silence 2 --interval 0.5
 
 ```
 16:54:45 device connected: UAC2, non-Apple host, boot 3, up 12.6 s
-16:54:45   config: firmware 1.04 build 21 (3f2a9c1), built 2026-10-11 11:15, Pico SDK 2.3.1, TinyUSB 0.21.0
+16:54:45   config: firmware 2.00 build 21 (3f2a9c1), built 2026-10-11 11:15, Pico SDK 2.3.1, TinyUSB 0.21.0
 16:54:45   config: board Waveshare RP2350-One, normal build
 16:54:45   config: USB UAC2 (mode jumper GP5 open)
 16:54:45   config: output format TDA1541A simultaneous mode 16-bit, DEM clock on (jumpers GP8 GP7 GP6 = 011)
@@ -386,12 +386,12 @@ on connect) identifies the build:
 ```
 ver=<major.minor> build=<N> git=<commit> dirty=<0|1> date=<UTC> sdk=<version> tinyusb=<version>
 
-e.g. ver=1.04 build=21 git=3f2a9c1 dirty=0 date=2026-10-11T08:13Z sdk=2.3.1 tinyusb=0.21.0
+e.g. ver=2.00 build=21 git=3f2a9c1 dirty=0 date=2026-10-11T08:13Z sdk=2.3.1 tinyusb=0.21.0
 ```
 
 | Field | Meaning |
 |---|---|
-| `ver` | firmware version from `CMakeLists.txt` (`project(... VERSION 1.4)`, shown as 1.04; also `fw`, the USB bcdDevice) |
+| `ver` | firmware version from `CMakeLists.txt` (`project(... VERSION 2.0)`, shown as 2.00; also `fw`, the USB bcdDevice) |
 | `build` | build number: commits in the checked-out branch (`git rev-list --count HEAD`), 0 without git |
 | `git` | the commit built, `unknown` without git |
 | `dirty` | 1 when the tracked files differed from that commit |

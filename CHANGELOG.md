@@ -8,6 +8,11 @@ device release; every build also carries a build number and commit
 
 ## [Unreleased]
 
+## [2.00] - 2026-11-25
+
+The device's own USB ID. The major version marks the changed USB
+identity; the audio paths are those of 1.04.
+
 ### USB
 - The device has its own USB ID, 1209:2351, assigned by pid.codes; the
   test IDs 1209:0001 / 1209:0002 are no longer used. Hosts see a new

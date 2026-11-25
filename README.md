@@ -592,12 +592,12 @@ instead of stopped.
 ### Version
 
 The firmware version is set in `CMakeLists.txt` (`project(PicoI2S VERSION
-1.4 ...)`, shown as 1.04 and reported to the host as the USB device
+2.0 ...)`, shown as 2.00 and reported to the host as the USB device
 release). Every build also records a build number (the commit count of
 the checked-out branch), the commit, whether there were uncommitted
 changes, and the build time. `tools/monitor.py` and `tools/diag.py` show
 them from the running device, and `picotool info build/PicoI2S.uf2`
-from the file, e.g. "1.04 build 21 3f2a9c1" ("-dirty" with uncommitted
+from the file, e.g. "2.00 build 21 3f2a9c1" ("-dirty" with uncommitted
 changes). A build from a source archive without git reports build 0.
 
 ## Flashing

@@ -503,10 +503,13 @@ MCLK meter.
   reflash worked in both modes. A `-UAC1` serial suffix gave UAC1 an
   instance of its own but broke picotool's reflash in UAC1 (it looks for
   the boot device by the app's serial).
-- USB ID 1209:2351 (2026-11-25, Windows 11, UAC2): updated from 1.04 by
-  picotool over the old ID; a new device instance with `usbaudio2`,
-  "Pico USB to I2S" and the WinUSB reset interface, found by the host
-  tools; picotool reflash over the new ID.
+- USB ID 1209:2351 (2026-11-28, Windows 11, ef05803 + this record):
+  updated from 1.04 by picotool over the old ID; a new device instance
+  with `usbaudio2`, "Pico USB to I2S" and the WinUSB reset interface,
+  found by the host tools. By the mode jumper the same instance became
+  `usbaudio` / "Pico I2S" (bcdDevice 0x1200) and back (0x0200); the
+  self-test sweep passed in both modes and picotool reflashed over the
+  new ID in both.
 - Scope (2026-10-10, d791007): dual18 at 44.1 and 48 kHz (8x), the
   input's trimmed clock, MCLK in I2S, the DEM clock in TDA1541A, the
   S/PDIF output and the 3-s stop all as calculated. At 44.1 kHz: BCLK
