@@ -609,11 +609,12 @@ After that the firmware exposes the picotool reset interface, so it can be
 reflashed without touching the button:
 
 ```
-picotool load -x build/PicoI2S.uf2 -f --vid 0x1209 --pid 0x0001
+picotool load -x build/PicoI2S.uf2 -f --vid 0x1209 --pid 0x2351
 ```
 
-The same command works in both USB modes (firmware 1.04 and earlier used
-`--pid 0x0002` in UAC1 mode).
+The same command works in both USB modes. Firmware 1.04 and earlier used
+the pid.codes test IDs: to update from it, pass `--pid 0x0001` (UAC2 mode)
+or `--pid 0x0002` (UAC1 mode) once.
 
 ## Testing on Windows
 
@@ -691,7 +692,7 @@ the I2S report names the format and the filter and counts late blocks.
 ```
 cmake -S . -B build-selftest -G Ninja -DPICO_BOARD=pico2 -DPICOI2S_SELFTEST=ON
 cmake --build build-selftest
-picotool load -x build-selftest/PicoI2S.uf2 -f --vid 0x1209 --pid 0x0001
+picotool load -x build-selftest/PicoI2S.uf2 -f --vid 0x1209 --pid 0x2351
 python tools/selftest.py
 ```
 
@@ -748,8 +749,6 @@ Known limitations:
 - In UAC2 mode the 44.1 and 48 kHz settings run the RP2350 at 152.4 /
   153.6 MHz, 1.6 / 2.4 % above its 150 MHz rating (see
   [Clocks and accuracy](#clocks-and-accuracy)).
-- The USB ID 1209:0001 is a pid.codes test ID; a dedicated PID
-  (1209:2351) is requested.
 - In UAC1 mode on Windows before 8.1 the picotool reset interface has no
   driver (MS OS 2.0 descriptors need 8.1 or later) and shows up as an
   unknown device; audio is not affected.

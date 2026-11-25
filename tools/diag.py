@@ -135,10 +135,10 @@ import usb.core
 import usb.util
 
 VID = 0x1209
-# Both USB modes share the PID; firmware 1.04 and earlier used a second one
-# in UAC1 mode.
-PID = 0x0001
-PIDS = (PID, 0x0002)
+# Both USB modes share the PID; firmware 1.04 and earlier used the pid.codes
+# test PIDs 0x0001 (UAC2) and 0x0002 (UAC1).
+PID = 0x2351
+PIDS = (PID, 0x0001, 0x0002)
 STRID_DIAG = 0x20
 STRID_SESSION = 0x23
 STRID_CONFIG = 0x24

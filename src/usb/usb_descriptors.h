@@ -8,16 +8,15 @@
 // Device identity
 //--------------------------------------------------------------------+
 
-// pid.codes test VID/PID, for private testing only; a dedicated PID is
-// required for public release. Both modes share the PID and the serial
+// Assigned by pid.codes (1209:2351). Both modes share the PID and the serial
 // number (picotool finds the boot device by it after a reboot); UAC1 mode
 // differs in the bcdDevice, which makes Windows re-read the descriptors and
 // rebind the driver and name when the mode changes.
 #define USB_VID                 0x1209
-#define USB_PID                 0x0001
+#define USB_PID                 0x2351
 
-// The firmware version (CMakeLists.txt) in BCD, 1.04 = 0x0104; UAC1 mode
-// adds 0x1000 (1.04 = 0x1104), so the major version must stay a single
+// The firmware version (CMakeLists.txt) in BCD, 2.00 = 0x0200; UAC1 mode
+// adds 0x1000 (2.00 = 0x1200), so the major version must stay a single
 // digit. Bump the version on every descriptor change: Windows caches
 // descriptors per VID/PID/bcdDevice.
 #define USB_BCD_DEVICE          (((PICOI2S_VERSION_MAJOR % 10) << 8) |  \
