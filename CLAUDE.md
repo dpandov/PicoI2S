@@ -69,7 +69,7 @@ Jumpers have pull-ups, are read once at boot, grounded = 1.
   `scratch/`). Outside the VS Code terminal, in Git Bash:
   `P=~/.pico-sdk; export PICO_SDK_PATH=$P/sdk/<ver> PICO_TOOLCHAIN_PATH=$P/toolchain/<ver> PATH=$P/toolchain/<ver>/bin:$P/picotool/<ver>/picotool:$P/cmake/<ver>/bin:$P/ninja/<ver>:$PATH`
 - Flash without BOOTSEL (the firmware has the picotool reset interface):
-  `picotool load -x <uf2> -f --vid 0x1209 --pid 0x0001` (UAC1: 0x0002).
+  `picotool load -x <uf2> -f --vid 0x1209 --pid 0x2351` (both modes).
   BOOTSEL is needed only after a hang with the watchdog off or after
   other code.
 - No debug probe or UART adapter is connected: use the diagnostic string
@@ -212,8 +212,13 @@ Pending:
 
 ## Git rules
 
-- Branches: `main` holds releases only (merge commits from `develop`,
-  tagged `vx.yy`, never squashed so build numbers stay comparable);
+- Branches: `main` holds releases only, one commit "Release x.yy" each,
+  tagged `vx.yy`. A release: commit "Release x.yy" on `develop` (version,
+  changelog date), pull request `develop` -> `main` squash-merged on
+  GitHub, tag on the new `main` commit, then `git merge -s ours
+  origin/main -m "Merge main into develop after release x.yy"` on
+  `develop` so the next pull request diffs from the release. Build
+  numbers on `main` count releases, on `develop` all commits.
   `develop` integrates; work goes on `feature/<topic>` / `fix/<topic>`
   from `develop`. No CI: release files are built from the tag and
   attached to the GitHub release by hand.

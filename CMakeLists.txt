@@ -28,9 +28,9 @@ endif()
 # Pull in the Pico SDK (must happen before project()).
 include(pico_sdk_import.cmake)
 
-# Firmware version major.minor: shown as 1.04, also the USB bcdDevice
-# (0x0104). Bump it on every release and every descriptor change.
-project(PicoI2S VERSION 1.4 LANGUAGES C CXX ASM)
+# Firmware version major.minor: shown as 2.00, also the USB bcdDevice
+# (0x0200). Bump it on every release and every descriptor change.
+project(PicoI2S VERSION 2.0 LANGUAGES C CXX ASM)
 set(CMAKE_C_STANDARD 11)
 set(CMAKE_CXX_STANDARD 17)
 

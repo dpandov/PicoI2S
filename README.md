@@ -28,6 +28,13 @@ bundled with the Pico SDK is not used.
 
 ## Quick start
 
+Ready-made firmware is attached to each
+[release](https://github.com/dpandov/PicoI2S/releases):
+`PicoI2S-<version>-rp2350-one.uf2` for the Waveshare RP2350-One,
+`PicoI2S-<version>-pico2.uf2` for the Raspberry Pi Pico 2, both the
+default build (the [build options](#building) need a build from source).
+With one of those, skip to step 4. To build it yourself:
+
 1. Install [VS Code](https://code.visualstudio.com/) with the
    [Raspberry Pi Pico extension](https://marketplace.visualstudio.com/items?itemName=raspberry-pi.raspberry-pi-pico);
    it brings the SDK, compiler, CMake and picotool.
@@ -492,8 +499,10 @@ drive USB Audio Class 1.0 devices, typically the PCM2704-style USB DACs.
 With GP5 grounded at power-up PicoI2S presents itself like one of those:
 
 - USB Audio Class 1.0, no interface association (a plain composite
-  device), its own USB ID 1209:0002 and the name "Pico I2S" (UAC2:
-  "Pico USB to I2S"). Windows binds its built-in `usbaudio.sys`.
+  device) and the name "Pico I2S" (UAC2: "Pico USB to I2S"), under the
+  same USB ID with a different device release number, so a host re-reads
+  the device after a mode change. Windows binds its built-in
+  `usbaudio.sys`.
 - One streaming format: 16-bit stereo at 32, 44.1 or 48 kHz, set by the
   host through the endpoint's sampling-frequency control. A host that never
   sets the rate gets 48 kHz.
@@ -508,8 +517,7 @@ With GP5 grounded at power-up PicoI2S presents itself like one of those:
   about 1 ppm of the host's. The trim range is +-1500 ppm,
   which leaves at least +-1100 ppm for the host's clock offset after the
   PLL error is cancelled.
-- The picotool reset interface and the diagnostic strings work as in UAC2
-  (`--pid 0x0002` for picotool).
+- The picotool reset interface and the diagnostic strings work as in UAC2.
 
 Limits compared with UAC2: 16 bit only, 48 kHz maximum, and the S/PDIF
 clock carries the host's clock quality (drift, and a small dither of the
@@ -584,12 +592,12 @@ instead of stopped.
 ### Version
 
 The firmware version is set in `CMakeLists.txt` (`project(PicoI2S VERSION
-1.4 ...)`, shown as 1.04 and reported to the host as the USB device
+2.0 ...)`, shown as 2.00 and reported to the host as the USB device
 release). Every build also records a build number (the commit count of
 the checked-out branch), the commit, whether there were uncommitted
 changes, and the build time. `tools/monitor.py` and `tools/diag.py` show
 them from the running device, and `picotool info build/PicoI2S.uf2`
-from the file, e.g. "1.04 build 21 3f2a9c1" ("-dirty" with uncommitted
+from the file, e.g. "2.00 build 21 3f2a9c1" ("-dirty" with uncommitted
 changes). A build from a source archive without git reports build 0.
 
 ## Flashing
@@ -601,10 +609,12 @@ After that the firmware exposes the picotool reset interface, so it can be
 reflashed without touching the button:
 
 ```
-picotool load -x build/PicoI2S.uf2 -f --vid 0x1209 --pid 0x0001
+picotool load -x build/PicoI2S.uf2 -f --vid 0x1209 --pid 0x2351
 ```
 
-In UAC1 mode use `--pid 0x0002`.
+The same command works in both USB modes. Firmware 1.04 and earlier used
+the pid.codes test IDs: to update from it, pass `--pid 0x0001` (UAC2 mode)
+or `--pid 0x0002` (UAC1 mode) once.
 
 ## Testing on Windows
 
@@ -682,7 +692,7 @@ the I2S report names the format and the filter and counts late blocks.
 ```
 cmake -S . -B build-selftest -G Ninja -DPICO_BOARD=pico2 -DPICOI2S_SELFTEST=ON
 cmake --build build-selftest
-picotool load -x build-selftest/PicoI2S.uf2 -f --vid 0x1209 --pid 0x0001
+picotool load -x build-selftest/PicoI2S.uf2 -f --vid 0x1209 --pid 0x2351
 python tools/selftest.py
 ```
 
@@ -739,8 +749,6 @@ Known limitations:
 - In UAC2 mode the 44.1 and 48 kHz settings run the RP2350 at 152.4 /
   153.6 MHz, 1.6 / 2.4 % above its 150 MHz rating (see
   [Clocks and accuracy](#clocks-and-accuracy)).
-- The USB IDs 1209:0001 (UAC2) and 1209:0002 (UAC1) are pid.codes test
-  IDs. Dedicated PIDs are needed before public release.
 - In UAC1 mode on Windows before 8.1 the picotool reset interface has no
   driver (MS OS 2.0 descriptors need 8.1 or later) and shows up as an
   unknown device; audio is not affected.

@@ -8,6 +8,21 @@ device release; every build also carries a build number and commit
 
 ## [Unreleased]
 
+## [2.00] - 2026-11-25
+
+The device's own USB ID. The major version marks the changed USB
+identity; the audio paths are those of 1.04.
+
+### USB
+- The device has its own USB ID, 1209:2351, assigned by pid.codes; the
+  test IDs 1209:0001 / 1209:0002 are no longer used. Hosts see a new
+  device: select it again in the player. To update from 1.04 without
+  BOOTSEL, pass the old ID once (`picotool load ... --pid 0x0001`, in
+  UAC1 mode `--pid 0x0002`); the host tools find both.
+- Both USB modes share the USB ID; UAC1 mode reports a different device
+  release number, so hosts re-read the device after a mode change.
+  `picotool load --pid` is the same in both.
+
 ## [1.04] - 2026-10-11
 
 The first public release, still under the pid.codes test USB IDs
